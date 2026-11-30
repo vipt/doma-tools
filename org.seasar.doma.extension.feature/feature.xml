@@ -7,7 +7,7 @@
       plugin="org.seasar.doma.extension.domax">
 
    <description>
-      Doma Tools.
+      Eclipse tools for Doma navigation, SQL refactoring, and code generation.
    </description>
 
    <copyright>
@@ -241,6 +241,10 @@ governing permissions and limitations under the License.
       <import plugin="org.eclipse.jface.text" version="3.5.0" match="greaterOrEqual"/>
       <import plugin="org.eclipse.ui.workbench.texteditor" version="3.5.0" match="greaterOrEqual"/>
    </requires>
+
+   <includes
+         id="io.github.domaresult.feature"
+         version="0.0.0"/>
 
    <plugin
          id="org.seasar.doma.extension.domax"

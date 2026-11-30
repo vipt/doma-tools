@@ -27,7 +27,8 @@
     <section id="ja" lang="ja" aria-labelledby="heading-ja">
       <h2 id="heading-ja">日本語</h2>
       <p>Eclipse用プラグインの更新サイトです。このフォークでは、DAOメソッドの呼び出し元から
-        <code>Doma &gt; Jump to SQL File</code> でSQLファイルを開けます。</p>
+        <code>Doma &gt; Jump to SQL File</code> でSQLファイルを開けます。
+        DAOのリファクタリングにSQLファイルが追従し、Doma Result Generatorでコードを生成できます。</p>
       <ol>
         <li>Eclipseで <strong>ヘルプ → 新規ソフトウェアのインストール…</strong>
           (<span lang="en">Help → Install New Software…</span>) を開きます。</li>
@@ -37,16 +38,24 @@
         <li>Eclipseを再起動します。</li>
       </ol>
       <p>Eclipse 2023-12 / Java 17の環境を対象にビルド・テストしています。
-        既存のDoma Toolsと同じプラグインIDを使用するため、既存のインストールを更新します。</p>
-      <p>以降の更新は <strong>ヘルプ → 更新の確認</strong>
-        (<span lang="en">Help → Check for Updates</span>) から行えます。
-        署名や提供元の確認が表示された場合は、表示された内容を確認してください。</p>
-      <p><a href="https://github.com/vipt/doma-tools">ソースコード・使い方・不具合の報告</a></p>
+        Doma Toolsのインストールに生成機能が含まれます。</p>
+      <p>Doma Toolsまたは単体版の生成機能をお使いの場合は、更新サイトを追加した後、
+        <strong>ヘルプ → 更新の確認</strong>
+        (<span lang="en">Help → Check for Updates</span>) から更新してください。
+        両方の更新が表示されたら同時に適用してください。単体版だけが入っていた場合は、
+        更新後にDoma Toolsをインストールし、同じワークスペースを開いてください。</p>
+      <p>署名や提供元の確認が表示された場合は、表示された内容を確認してください。</p>
+      <ul>
+        <li><a href="doma-tools-update-site.zip">オフラインインストール用ZIP</a></li>
+        <li><a href="https://github.com/vipt/doma-tools/blob/master/doma-result-generator/README.ja.md">コード生成機能の使い方</a></li>
+        <li><a href="https://github.com/vipt/doma-tools">ソースコードと不具合の報告</a></li>
+      </ul>
     </section>
     <section id="en" lang="en" aria-labelledby="heading-en">
       <h2 id="heading-en">English</h2>
       <p>This is the Eclipse update site for Doma Tools. This fork lets you open SQL files
-        from DAO method calls using <code>Doma &gt; Jump to SQL File</code>.</p>
+        from DAO method calls using <code>Doma &gt; Jump to SQL File</code>. SQL files follow
+        DAO refactorings, and Doma Result Generator adds code generation.</p>
       <ol>
         <li>In Eclipse, open <strong>Help → Install New Software…</strong>.</li>
         <li>Click <strong>Add…</strong>. Enter <code>Doma Tools</code> as the name
@@ -55,12 +64,18 @@
           and license, then complete the installation.</li>
         <li>Restart Eclipse.</li>
       </ol>
-      <p>The plug-in is built and tested against Eclipse 2023-12 / Java 17.
-        It uses the same plug-in ID as the original Doma Tools, so installing this fork
-        updates an existing Doma Tools installation.</p>
-      <p>For future updates, use <strong>Help → Check for Updates</strong>.
-        If Eclipse displays a signature or publisher trust prompt, review the details shown.</p>
-      <p><a href="https://github.com/vipt/doma-tools">Source code, usage instructions, and issue reporting</a></p>
+      <p>Doma Tools is built and tested against Eclipse 2023-12 / Java 17. The installation
+        includes Doma Result Generator.</p>
+      <p>If either feature is already installed, add this site and select
+        <strong>Help → Check for Updates</strong>. Apply both updates together if offered.
+        If you only had the standalone generator, install Doma Tools after updating it
+        and reopen the same workspace.</p>
+      <p>If Eclipse displays a signature or publisher trust prompt, review the details shown.</p>
+      <ul>
+        <li><a href="doma-tools-update-site.zip">ZIP for offline installation</a></li>
+        <li><a href="https://github.com/vipt/doma-tools/blob/master/doma-result-generator/README.md">Code generation guide</a></li>
+        <li><a href="https://github.com/vipt/doma-tools">Source code and issue reporting</a></li>
+      </ul>
     </section>
   </main>
   <footer>
