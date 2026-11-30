@@ -5,17 +5,29 @@ Doma Tools is an Eclipse plugin for Doma.
 
 This fork adds navigation from DAO method calls to SQL using the existing
 `Doma > Jump to SQL File` command, keeps SQL files in step with DAO rename and
-move refactorings, and fixes an out-of-memory crash when many SQL files change
-at once (see [Changes in this fork](#changes-in-this-fork)).
+move refactorings, fixes a crash when many SQL files change at once, and includes
+Doma Result Generator in the same Eclipse installation.
 
 Doma Tools does the following:
 
 1. cross navigation between Java and SQL files.
 2. triggering the annotation processing when saving SQL files.
 3. renaming and moving SQL files together with DAO refactorings.
+4. generating result entities from SQL and generating DAO, Entity and SQL files
+   from database tables.
 
 Changes in this fork
 --------
+
+### Code generation
+
+- Right-click a SQL file or its editor and choose **Generate Doma Result Class...**
+  to preview and generate a result entity from a SELECT.
+- Select a Java project and choose **Project > Generate Doma DAO, Entity and SQL...**
+  to generate files from selected database tables.
+
+See the generator guide for JDBC drivers, shared connection profiles, templates
+and source updates. [English](doma-result-generator/README.md) · [日本語](doma-result-generator/README.ja.md)
 
 ### DAO-call navigation
 
@@ -102,10 +114,16 @@ Update site: **https://vipt.github.io/doma-tools/**
 1. In Eclipse, open `Help > Install New Software... > Add...`.
 2. Enter `Doma Tools` as the name and the update-site URL above as the location.
 3. Select **Doma > Doma Tools**, review the installation and license, then install
-   and restart Eclipse.
+   and restart Eclipse. This installs navigation, refactoring and code generation.
 
-Use `Help > Check for Updates` for subsequent updates. This fork uses the same
-bundle and feature IDs as the original Doma Tools and updates that installation.
+If either Doma Tools or the standalone Doma Result Generator is already
+installed, add the update site and use `Help > Check for Updates` to update the
+installed features. If both updates are offered, apply them together. If you
+only had the standalone generator, install **Doma > Doma Tools** after updating it.
+Both plug-ins retain their bundle and feature IDs. Use the same workspace to
+keep connection profiles, saved settings and downloaded JDBC drivers.
+
+The hosted update site also provides a ZIP for offline installation.
 
 The [Marketplace listing](https://marketplace.eclipse.org/content/doma-tools)
 is for the upstream project. Use the update-site URL above to install this fork,
@@ -157,16 +175,16 @@ Use JDK 17 and Maven 3.8.6 (the version verified with this Tycho 3 build):
 mvn --batch-mode --no-transfer-progress verify
 ```
 
-This compiles the original plug-in, runs navigation tests in a headless Eclipse
-runtime, and builds an installable p2 repository. The build uses the pinned
-Eclipse 2023-12 target; the plug-in retains its original Java 6 source level.
+This builds both plug-ins, runs the Eclipse integration tests and the generator's
+portable Java tests, and produces one installable p2 repository. The build uses
+the pinned Eclipse 2023-12 target. On Linux without a display, run the build under
+`xvfb-run --auto-servernum`, as in CI.
 
 In Eclipse select `Help > Install New Software... > Add... > Archive...`, then
 choose `org.seasar.doma.extension.updatesite/target/org.seasar.doma.extension.updatesite-2.0.0-SNAPSHOT.zip`.
 Install **Doma Tools** and restart Eclipse. This fork uses the original bundle
 and feature IDs, so it updates the existing Doma Tools installation. Its
 version follows the upstream source's `2.0.0` version and has a build qualifier.
-An additional Doma Result Generator plug-in is not required for this command.
 
 The generated directory `org.seasar.doma.extension.updatesite/target/repository/`
 can also be served directly by a static web host. It includes p2 metadata, the

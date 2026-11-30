@@ -13,6 +13,7 @@
   <modules>
     <module>org.seasar.doma.extension.domax</module>
     <module>org.seasar.doma.extension.domax.tests</module>
+    <module>doma-result-generator</module>
     <module>org.seasar.doma.extension.feature</module>
     <module>org.seasar.doma.extension.updatesite</module>
   </modules>

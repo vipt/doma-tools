@@ -29,6 +29,9 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
+          cache-dependency-path: |
+            **/pom.xml
+            **/META-INF/MANIFEST.MF
       - name: Set up Maven 3.8.6 for Tycho 3
         run: |
           curl --fail --silent --show-error --location --retry 3 \
@@ -42,16 +45,38 @@ jobs:
       - name: Build plug-in and p2 repository
         run: |
           mvn --version
-          mvn --batch-mode --no-transfer-progress verify
+          xvfb-run --auto-servernum mvn --batch-mode --no-transfer-progress verify
+      - name: Preserve test reports
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: test-reports
+          path: |
+            org.seasar.doma.extension.domax.tests/target/surefire-reports/
+            doma-result-generator/tests/target/surefire-reports/
+            doma-result-generator/merge-tests/target/surefire-reports/
+          retention-days: 14
+          if-no-files-found: ignore
       - name: Check generated update site
         run: |
           site_dir=org.seasar.doma.extension.updatesite/target/repository
+          archive=org.seasar.doma.extension.updatesite/target/org.seasar.doma.extension.updatesite-2.0.0-SNAPSHOT.zip
           test -s "$site_dir/p2.index"
           test -s "$site_dir/content.jar"
           test -s "$site_dir/artifacts.jar"
           test -s "$site_dir/index.html"
-          test -d "$site_dir/features"
-          test -d "$site_dir/plugins"
+          compgen -G "$site_dir/features/org.seasar.doma.extension.feature_*.jar"
+          compgen -G "$site_dir/features/io.github.domaresult.feature_*.jar"
+          compgen -G "$site_dir/plugins/org.seasar.doma.extension.domax_*.jar"
+          compgen -G "$site_dir/plugins/io.github.domaresult.eclipse_*.jar"
+          unzip -tq "$archive"
+          cp "$archive" "$site_dir/doma-tools-update-site.zip"
+      - name: Preserve update-site ZIP
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: eclipse-update-site
+          path: org.seasar.doma.extension.updatesite/target/repository/doma-tools-update-site.zip
+          if-no-files-found: error
       - name: Upload update site
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
         uses: actions/upload-pages-artifact@v5.0.0
